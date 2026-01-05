@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Thiệp Cưới Hoàng Gia - Elegant & Classic Design System */
+
+@layer base {
+  :root {
+    /* Elegant color palette - Ivory, Gold, Deep Burgundy */
+    --background: 45 33% 97%; /* Ivory white */
+    --foreground: 0 0% 12%; /* Deep charcoal */
+
+    --card: 45 40% 98%;
+    --card-foreground: 0 0% 12%;
+
+    --popover: 45 40% 98%;
+    --popover-foreground: 0 0% 12%;
+
+    --primary: 43 74% 49%; /* Royal Gold */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 345 25% 25%; /* Deep Burgundy */
+    --secondary-foreground: 45 33% 97%;
+
+    --muted: 45 20% 92%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 345 25% 25%; /* Burgundy accent */
+    --accent-foreground: 45 33% 97%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 43 30% 85%;
+    --input: 43 30% 85%;
+    --ring: 43 74% 49%;
+
+    --radius: 0.25rem;
+
+    /* Custom colors */
+    --gold: 43 74% 49%;
+    --gold-light: 43 60% 70%;
+    --gold-dark: 43 74% 35%;
+    --ivory: 45 33% 97%;
+    --ivory-dark: 45 20% 92%;
+    --burgundy: 345 25% 25%;
+    --burgundy-light: 345 20% 35%;
+    --charcoal: 0 0% 12%;
+
+    --sidebar-background: 45 33% 97%;
+    --sidebar-foreground: 0 0% 12%;
+    --sidebar-primary: 43 74% 49%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 345 25% 25%;
+    --sidebar-accent-foreground: 45 33% 97%;
+    --sidebar-border: 43 30% 85%;
+    --sidebar-ring: 43 74% 49%;
+  }
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 45 33% 97%;
+
+    --card: 0 0% 12%;
+    --card-foreground: 45 33% 97%;
+
+    --popover: 0 0% 12%;
+    --popover-foreground: 45 33% 97%;
+
+    --primary: 43 74% 55%;
+    --primary-foreground: 0 0% 8%;
+
+    --secondary: 345 20% 35%;
+    --secondary-foreground: 45 33% 97%;
+
+    --muted: 0 0% 18%;
+    --muted-foreground: 45 15% 65%;
+
+    --accent: 345 20% 35%;
+    --accent-foreground: 45 33% 97%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 45 33% 97%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 43 74% 55%;
+
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 45 33% 97%;
+    --sidebar-primary: 43 74% 55%;
+    --sidebar-primary-foreground: 0 0% 8%;
+    --sidebar-accent: 345 20% 35%;
+    --sidebar-accent-foreground: 45 33% 97%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 43 74% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    @apply font-semibold tracking-wide;
+  }
+}
+
+@layer components {
+  .elegant-heading {
+    font-family: 'Cormorant Garamond', serif;
+    @apply text-4xl md:text-5xl lg:text-6xl font-semibold tracking-wide;
+  }
+
+  .elegant-subheading {
+    font-family: 'Cormorant Garamond', serif;
+    @apply text-2xl md:text-3xl font-medium italic;
+  }
+
+  .gold-text {
+    @apply text-primary;
+  }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, hsl(var(--gold-light)) 0%, hsl(var(--gold)) 50%, hsl(var(--gold-dark)) 100%);
+  }
+
+  .gold-border {
+    @apply border-2 border-primary;
+  }
+
+  .elegant-card {
+    @apply bg-card rounded-sm border border-border shadow-lg hover:shadow-xl transition-shadow duration-300;
+  }
+
+  .elegant-button {
+    @apply bg-primary text-primary-foreground px-8 py-3 font-medium tracking-wider uppercase text-sm hover:bg-primary/90 transition-all duration-300;
+  }
+
+  .elegant-button-outline {
+    @apply border-2 border-primary text-primary px-8 py-3 font-medium tracking-wider uppercase text-sm hover:bg-primary hover:text-primary-foreground transition-all duration-300;
+  }
+
+  .section-divider {
+    @apply w-24 h-0.5 bg-primary mx-auto;
+  }
+
+  .ornament {
+    @apply text-primary text-2xl;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.4s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .bg-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+}
